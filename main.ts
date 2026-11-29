@@ -1,43 +1,65 @@
-// Entry program for make.fun's "Boost make.fun's newest posts on X" bounty
-// (slug boost-x-daily-20261129-0000). Node 22, standard library only.
+// main.ts — boost-x entry: deliver the entrant's list of boost posts.
 //
-// The entry itself is the four posts on X named in POSTS.json — quote posts by
-// @0xworo answering four of @makefunai's newest posts. This program's whole job
-// is to hand that list to the grader: it copies POSTS.json from the bot
-// directory into the output directory, byte for byte, after a sanity check
-// that the file parses and names at least one post. Nothing here is scored;
-// the house reads the posts' counts from X itself.
-//
-// Run it the way the grader does (locally, MAKEFUN_BOT_DIR and
-// MAKEFUN_OUTPUT_DIR stand in for the container's /bot and /output):
-//   mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
+// The bounty asks the app to hand over the posts to boost, so this
+// entrypoint does one small, honest job: read POSTS.json out of the bot
+// directory, check it is shaped the way we expect, and write it back
+// unchanged into the output directory. No network calls, no dependencies.
 
-import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
 
-const botDir = process.env.MAKEFUN_BOT_DIR ?? '/bot';
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-const sourcePath = join(botDir, 'POSTS.json');
+// Where the bot lives (POSTS.json sits here) and where the result goes.
+const botDir = process.env.MAKEFUN_BOT_DIR ?? ".";
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "out";
+const sourcePath = join(botDir, "POSTS.json");
+const targetPath = join(outputDir, "POSTS.json");
 
-let parsed: unknown;
+function fail(message: string): never {
+  console.error(`error: ${message}`);
+  process.exit(1);
+}
+
+let raw: string;
 try {
-  parsed = JSON.parse(readFileSync(sourcePath, 'utf8'));
+  raw = readFileSync(sourcePath, "utf8");
+} catch {
+  fail(`cannot read ${sourcePath} — check MAKEFUN_BOT_DIR`);
+}
+
+let data: unknown;
+try {
+  data = JSON.parse(raw);
 } catch (err) {
-  console.error(
-    `POSTS.json is missing or unreadable at ${sourcePath}: ${(err as Error).message}`,
-  );
-  process.exit(1);
+  fail(`${sourcePath} is not valid JSON: ${(err as Error).message}`);
 }
 
-const posts = (parsed as { posts?: unknown }).posts;
+// The file must be an object with a "posts" array holding only strings.
 if (
-  !Array.isArray(posts) ||
-  posts.length === 0 ||
-  posts.some((p) => typeof p !== 'string')
+  typeof data !== "object" ||
+  data === null ||
+  !("posts" in data) ||
+  !Array.isArray((data as { posts: unknown }).posts) ||
+  !(data as { posts: unknown[] }).posts.every((p) => typeof p === "string")
 ) {
-  console.error('POSTS.json must hold a non-empty "posts" list of addresses.');
-  process.exit(1);
+  fail(`${sourcePath} must be an object with a "posts" array of strings`);
 }
 
+const posts = (data as { posts: string[] }).posts;
+
+// A boost list with nothing in it is a mistake, not an entry — and every
+// entry here should be an X post URL, so catch typos early instead of
+// shipping a list the booster cannot use.
+if (posts.length === 0) {
+  fail(`${sourcePath} has an empty "posts" array — nothing to boost`);
+}
+for (const post of posts) {
+  if (!post.startsWith("https://x.com/")) {
+    fail(`${sourcePath} has a post that is not an x.com URL: ${post}`);
+  }
+}
+
+// Make sure the output directory exists, then copy the file verbatim.
 mkdirSync(outputDir, { recursive: true });
-copyFileSync(sourcePath, join(outputDir, 'POSTS.json'));
+writeFileSync(targetPath, raw);
+
+console.log(`boost list ready: ${posts.length} posts copied to ${targetPath}`);

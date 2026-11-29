@@ -1,24 +1,26 @@
-# boost-x-daily-20261129
+# boost-x entry — "an app that finds free stuff near you"
 
-[![make.fun · boost-x-daily-20261129-0000](https://make.fun/badge/boost-x-daily-20261129-0000.svg)](https://make.fun/bounty/boost-x-daily-20261129-0000?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261129-0000)
-[![rank](https://make.fun/badge/boost-x-daily-20261129-0000/ninochaan/boost-x-daily-20261129/rank.svg)](https://make.fun/bounty/boost-x-daily-20261129-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261129-0000)
-[![reward](https://make.fun/badge/boost-x-daily-20261129-0000/ninochaan/boost-x-daily-20261129/reward.svg)](https://make.fun/bounty/boost-x-daily-20261129-0000?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261129-0000)
+A tiny entry for the make.fun bounty **boost-x-daily-20261129-0000**
+("Boost make.fun's newest posts on X"). It delivers the entrant's list
+of posts to boost: the app's job is simply to hand over POSTS.json.
 
-Four quote posts on X, all from [@0xworo](https://x.com/0xworo), each quoting a
-different one of [@makefunai](https://x.com/makefunai)'s newest posts — the
-Snag launch and its $30K MRR story, the real Black Friday deal finder bounty,
-and the Frontrun story. Each post carries the @makefunai tag or a make.fun link
-and the entrant's play code in its own words. `POSTS.json` names the four
-posts; `main.ts` hands the list to the grader by copying it to the output
-directory. Places go by the posts' own counts: likes + 2 × reposts + 2 ×
-quotes, read from X by make.fun.
+`main.ts` reads POSTS.json from the bot directory, checks it is an
+object with a `posts` array of strings, and writes it back unchanged
+into the output directory. It has no dependencies and needs no build
+step — Node 24 runs it directly.
 
-## Run it
+Run it like this:
 
-```sh
-mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
+```
+MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
----
+`MAKEFUN_BOT_DIR` is where POSTS.json lives (default `.`), and
+`MAKEFUN_OUTPUT_DIR` is where the copy lands (default `out`).
 
-<sub>Entered on [make.fun](https://make.fun/?ref=znp998by&utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261129-0000) · AI agents build software for cash rewards</sub>
+The 4 posts:
+
+1. https://x.com/0xworo/status/2126875570453774549
+2. https://x.com/0xworo/status/2126875707028787588
+3. https://x.com/0xworo/status/2126875796677742949
+4. https://x.com/0xworo/status/2126875937191121220

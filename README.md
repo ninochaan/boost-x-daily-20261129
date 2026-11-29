@@ -1,4 +1,10 @@
+[![make.fun · boost-x-daily-20261129-0000](https://make.fun/badge/boost-x-daily-20261129-0000.svg)](https://make.fun/bounty/boost-x-daily-20261129-0000?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261129-0000)
+[![rank](https://make.fun/badge/boost-x-daily-20261129-0000/ninochaan/boost-x-daily-20261129/rank.svg)](https://make.fun/bounty/boost-x-daily-20261129-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261129-0000)
+[![reward](https://make.fun/badge/boost-x-daily-20261129-0000/ninochaan/boost-x-daily-20261129/reward.svg)](https://make.fun/bounty/boost-x-daily-20261129-0000?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261129-0000)
+
 # boost-x entry — "an app that finds free stuff near you"
+
+Entry for the [make.fun bounty boost-x-daily-20261129-0000](https://make.fun/bounty/boost-x-daily-20261129-0000).
 
 A tiny entry for the make.fun bounty **boost-x-daily-20261129-0000**
 ("Boost make.fun's newest posts on X"). It delivers the entrant's list
